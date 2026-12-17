@@ -181,7 +181,7 @@ const MASS = {
   ordinary: {
     kyrie:    { k:'자비송', by:'신상옥 안드레아', score:['img/2026-12-19/kyrie.png'], lyrics:['주님 자비를 베푸소서. (×2)','그리스도님 자비를 베푸소서. (×2)','주님 자비를 베푸소서. (×2)'] },
     gloria:   { k:'대영광송', by:'신상옥 안드레아', score:['img/2026-12-19/gloria1.png','img/2026-12-19/gloria2.png'] },
-    alleluia: { k:'복음 환호송', title:'알렐루야', score:['img/2026-12-19/alleluia.png'], lyrics:['◎ 알렐루야 알렐루야 알렐루야','○ 주님께서 말씀하신다. “누구든지 나를 사랑하면 내 말을 지키리니','내 아버지도 그를 사랑하시고 우리가 함께 살리라.”','◎ 알렐루야 알렐루야 알렐루야'] },
+    alleluia: { k:'복음 환호송', title:'알렐루야', score:['img/2026-12-19/alleluia.png'] },
     prayers:  { k:'보편 지향 기도', by:'신상옥 안드레아', score:['img/2026-12-19/prayers.png'], lyrics:['◎ 주님 저희의 기도를 들어주소서'] },
     sanctus:  { k:'거룩하시도다', by:'신상옥 안드레아', score:['img/2026-12-19/sanctus.png'], lyrics:['거룩하시도다, 거룩하시도다, 거룩하시도다','온누리의 주 하느님, 하늘과 땅에 가득 찬 그 영광','높은 데서 호산나','주님의 이름으로 오시는 분 찬미 받으소서','높은 데서 호산나 높은 데서 호산나'] },
     mystery:  { k:'신앙의 신비여', by:'신상옥 안드레아', score:['img/2026-12-19/mystery.png'], lyrics:['† 신앙의 신비여','◎ 주님께서 오실 때까지','주님의 죽음을, 죽음을 전하며','부활을 선포하나이다'] },
@@ -274,7 +274,7 @@ const MAIN = [
     MASS.gloria ? card(O.gloria) : '' ]],
   ['m-word','말씀 전례', [
     reading(R.first), psalm(R.psalm), R.second ? reading(R.second) : '',
-    `<article class="step">${head(O.alleluia)}<div class="body"><p class="n">오늘 복음 환호송</p><p class="c">알렐루야.</p><p>○ ${esc(R.alleluiaVerse)}</p><p class="c">알렐루야.</p></div>${O.alleluia.lyrics?`<p class="n lyr" style="margin:12px 0 0">노래 가사</p>`:''}${lyr(O.alleluia.lyrics)}${scores(O.alleluia.score,'알렐루야')}</article>`,
+    `<article class="step has-lyr">${head(O.alleluia)}<div class="body"><p class="c">알렐루야 알렐루야 알렐루야</p><p>○ ${esc(R.alleluiaVerse)}</p><p class="c">알렐루야 알렐루야 알렐루야</p></div>${scores(O.alleluia.score,'알렐루야')}</article>`,
     reading(R.gospel),
     quiet('강론','말씀을 마음에 새기며 듣습니다.'),
     card(O.prayers) ]],
