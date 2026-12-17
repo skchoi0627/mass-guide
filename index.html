@@ -274,7 +274,7 @@ const MAIN = [
     MASS.gloria ? card(O.gloria) : '' ]],
   ['m-word','말씀 전례', [
     reading(R.first), psalm(R.psalm), R.second ? reading(R.second) : '',
-    `<article class="step has-lyr">${head(O.alleluia)}<div class="body"><p class="c">알렐루야 알렐루야 알렐루야</p><p>○ ${esc(R.alleluiaVerse)}</p><p class="c">알렐루야 알렐루야 알렐루야</p></div>${scores(O.alleluia.score,'알렐루야')}</article>`,
+    `<article class="step has-lyr">${head(O.alleluia)}${scores(O.alleluia.score,'알렐루야')}<div class="body"><p class="c lyr">알렐루야 알렐루야 알렐루야</p><p class="n">시편</p><p>○ ${esc(R.alleluiaVerse)}</p><p class="n">다시 알렐루야를 부릅니다.</p></div></article>`,
     reading(R.gospel),
     quiet('강론','말씀을 마음에 새기며 듣습니다.'),
     card(O.prayers) ]],
