@@ -98,11 +98,12 @@ details.pr .body{padding:0 18px 14px;margin:0}
 footer{padding-block:30px 60px;color:var(--soft);font-size:14px;text-align:center}
 footer .bye{font:600 1.15em "Noto Serif KR",serif;color:var(--ink);margin:0 0 8px}
 
-#zv{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.92);display:none;overflow:auto}
+#zv{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.92);display:none;overflow:auto;touch-action:pan-x pan-y}
 #zv.on{display:block}
-#zv img{max-width:none;width:180%;background:#fff;margin:64px 0 24px}
-#zv button{position:fixed;top:12px;right:12px;z-index:1;min-width:44px;height:44px;border:0;border-radius:22px;background:#fff;color:#111;font:600 16px sans-serif;padding:0 16px}
-@media(min-width:700px){#zv img{width:100%;max-width:1100px;margin:64px auto 24px}}
+#zv img{display:block;max-width:none;width:calc(100% * var(--z,1));background:#fff;margin:68px auto 24px}
+#zbar{position:fixed;top:10px;right:10px;left:10px;z-index:1;display:flex;gap:8px;justify-content:flex-end;align-items:center}
+#zbar button{min-width:48px;height:44px;border:0;border-radius:22px;background:#fff;color:#111;font:600 18px "Noto Sans KR",sans-serif;padding:0 16px;cursor:pointer}
+#zbar span{color:#fff;font:600 15px "Noto Sans KR",sans-serif;margin-right:auto;padding-left:6px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -139,7 +140,7 @@ footer .bye{font:600 1.15em "Noto Serif KR",serif;color:var(--ink);margin:0 0 8p
 
 <footer class="wrap" id="foot"></footer>
 
-<div id="zv" role="dialog" aria-label="악보 크게 보기"><button id="zx">닫기</button><img id="zi" alt="악보"></div>
+<div id="zv" role="dialog" aria-label="악보 크게 보기"><div id="zbar"><span id="zp">100%</span><button id="zo" aria-label="축소">−</button><button id="zin" aria-label="확대">+</button><button id="zx">닫기</button></div><img id="zi" alt="악보"></div>
 
 <script>
 {
@@ -380,12 +381,28 @@ setMode(mode);
 document.getElementById('m-score').onclick = () => setMode('score');
 document.getElementById('m-lyr').onclick = () => setMode('lyr');
 
-/* ---------- 악보 크게 보기 ---------- */
-const zv = document.getElementById('zv');
+/* ---------- 악보 크게 보기: 화면 너비에 맞춰 열고, +/− 버튼과 두 손가락으로 확대·축소 ---------- */
+const zv = document.getElementById('zv'), zi = document.getElementById('zi');
+let z = 1;
+const setZ = (n, cx) => {
+  const old = z; z = Math.min(4, Math.max(1, Math.round(n*100)/100));
+  const fx = cx == null ? zv.clientWidth/2 : cx;
+  const sx = (zv.scrollLeft + fx) / old * z - fx;
+  zv.style.setProperty('--z', z);
+  zv.scrollLeft = sx;
+  document.getElementById('zp').textContent = Math.round(z*100) + '%';
+};
 document.addEventListener('click', e => {
-  if (e.target.classList.contains('score')) { document.getElementById('zi').src = e.target.src; zv.classList.add('on'); zv.scrollTo(0,0); }
+  if (e.target.classList.contains('score')) { zi.src = e.target.src; zv.classList.add('on'); setZ(1); zv.scrollTo(0,0); }
 });
+document.getElementById('zin').onclick = () => setZ(z + 0.5);
+document.getElementById('zo').onclick = () => setZ(z - 0.5);
 document.getElementById('zx').onclick = () => zv.classList.remove('on');
+let pinch = null;
+const dist = t => Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY);
+zv.addEventListener('touchstart', e => { if (e.touches.length===2) pinch = { d: dist(e.touches), z, cx: (e.touches[0].clientX+e.touches[1].clientX)/2 }; }, { passive:true });
+zv.addEventListener('touchmove', e => { if (pinch && e.touches.length===2) { e.preventDefault(); setZ(pinch.z * dist(e.touches) / pinch.d, pinch.cx); } }, { passive:false });
+zv.addEventListener('touchend', e => { if (e.touches.length<2) pinch = null; });
 document.addEventListener('keydown', e => { if (e.key==='Escape') zv.classList.remove('on'); });
 }
 </script>
